@@ -113,7 +113,7 @@ pip install SPARQLWrapper pandas
 python query_qlever.py
 ```
 
-The script demonstrates a basic SPARQL query to retrieve books and their titles from your Qlever database.
+The script demonstrates a clean SPARQL query to retrieve books and their titles from your Qlever database.
 
 ### Direct HTTP Queries
 

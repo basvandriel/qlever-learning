@@ -2,8 +2,7 @@
 """
 Qlever SPARQL Query Script
 
-This script demonstrates how to query a Qlever SPARQL database using Python.
-It includes a basic example query for the sample book data.
+A comprehensive script to query a Qlever SPARQL database with both typed and untyped approaches.
 
 Prerequisites:
     pip install SPARQLWrapper pandas
@@ -14,98 +13,121 @@ Usage:
 
 from SPARQLWrapper import SPARQLWrapper, JSON
 import pandas as pd
-from typing import Dict, List, Optional
 from dataclasses import dataclass
+from typing import List, Dict, TypeVar, Generic
 
 
+# SPARQL Result Dataclasses
 @dataclass
 class SPARQLVariable:
-    """Represents a single SPARQL variable binding."""
-
+    """Represents a SPARQL variable with its value and type information."""
+    name: str
     value: str
-    type: str
-    datatype: Optional[str] = None
-    lang: Optional[str] = None
+    datatype: str = None
+    lang: str = None
 
 
 @dataclass
 class SPARQLBinding:
-    """Represents a single result binding (row)."""
-
+    """Represents a single binding in SPARQL results."""
     variables: Dict[str, SPARQLVariable]
-
-    def get_value(self, var_name: str) -> Optional[str]:
-        """Get the value of a variable by name."""
-        var = self.variables.get(var_name)
-        return var.value if var else None
 
 
 @dataclass
 class SPARQLResult:
-    """Represents a complete SPARQL query result."""
-
-    variables: List[str]
+    """Container for SPARQL query results."""
     bindings: List[SPARQLBinding]
-    boolean: Optional[bool] = None  # For ASK queries
+    variables: List[str]
 
-    @classmethod
-    def from_dict(cls, result_dict: Dict) -> "SPARQLResult":
-        """Create SPARQLResult from SPARQLWrapper result dictionary."""
-        if "boolean" in result_dict:
-            # ASK query result
-            return cls(variables=[], bindings=[], boolean=result_dict["boolean"])
 
-        # SELECT query result
-        variables = result_dict.get("head", {}).get("vars", [])
-        bindings = []
+@dataclass
+class BookTitleResult:
+    """Specific result type for book title queries."""
+    book: str
+    title: str
 
-        for binding_dict in result_dict.get("results", {}).get("bindings", []):
-            variables_dict = {}
-            for var_name, var_data in binding_dict.items():
-                variables_dict[var_name] = SPARQLVariable(
-                    value=var_data.get("value", ""),
-                    type=var_data.get("type", ""),
-                    datatype=var_data.get("datatype"),
-                    lang=var_data.get("xml:lang"),
-                )
-            bindings.append(SPARQLBinding(variables=variables_dict))
 
-        return cls(variables=variables, bindings=bindings)
+T = TypeVar('T')
+
+
+@dataclass
+class QueryResult(Generic[T]):
+    """Generic container for typed query results."""
+    results: List[T]
+    count: int
 
 
 @dataclass
 class QleverClient:
-    """Client for querying Qlever SPARQL endpoints.
-
-    Args:
-        endpoint_url: URL of the Qlever SPARQL endpoint (default: http://localhost:7001)
-    """
+    """Client for querying Qlever SPARQL endpoints with typed and untyped support."""
 
     endpoint_url: str = "http://localhost:7001"
 
     def __post_init__(self):
-        """Initialize the SPARQL wrapper after dataclass initialization."""
+        """Initialize the SPARQL wrapper."""
         self.endpoint = SPARQLWrapper(self.endpoint_url)
         self.endpoint.setReturnFormat(JSON)
 
-    def query(self, sparql_query: str) -> SPARQLResult:
+    def query(self, sparql_query: str) -> dict:
         """
-        Execute a SPARQL query.
+        Execute a SPARQL query and return raw JSON results.
 
         Args:
             sparql_query: The SPARQL query string
 
         Returns:
-            Query results as a SPARQLResult dataclass
+            Query results as a dictionary
         """
         self.endpoint.setQuery(sparql_query)
 
         try:
-            results = self.endpoint.query().convert()
-            return SPARQLResult.from_dict(results)
+            return self.endpoint.query().convert()
         except Exception as e:
             print(f"Query failed: {e}")
-            return SPARQLResult(variables=[], bindings=[])
+            return {}
+
+    def query_typed(self, sparql_query: str, result_class: type) -> QueryResult:
+        """
+        Execute a SPARQL query and return typed results.
+
+        Args:
+            sparql_query: SELECT SPARQL query
+            result_class: The dataclass to use for results
+
+        Returns:
+            Typed query results
+        """
+        raw_results = self.query(sparql_query)
+
+        if not raw_results or "results" not in raw_results:
+            return QueryResult([], 0)
+
+        bindings = raw_results["results"]["bindings"]
+        if not bindings:
+            return QueryResult([], 0)
+
+        results = []
+        for binding in bindings:
+            # Create SPARQLVariable objects
+            variables = {}
+            for var_name, var_data in binding.items():
+                variables[var_name] = SPARQLVariable(
+                    name=var_name,
+                    value=var_data.get("value", ""),
+                    datatype=var_data.get("datatype"),
+                    lang=var_data.get("xml:lang")
+                )
+
+            # Create result object using the provided class
+            kwargs = {}
+            for field_name in result_class.__dataclass_fields__.keys():
+                if field_name in variables:
+                    kwargs[field_name] = variables[field_name].value
+
+            if kwargs:
+                results.append(result_class(**kwargs))
+
+        return QueryResult(results, len(results))
 
     def query_to_dataframe(self, sparql_query: str) -> pd.DataFrame:
         """
@@ -117,34 +139,37 @@ class QleverClient:
         Returns:
             Results as a pandas DataFrame
         """
-        result = self.query(sparql_query)
+        results = self.query(sparql_query)
 
-        if not result.bindings:
+        if not results or "results" not in results:
             return pd.DataFrame()
 
-        # Extract data from SPARQLResult
+        bindings = results["results"]["bindings"]
+        if not bindings:
+            return pd.DataFrame()
+
+        # Extract data
         data = []
-        for binding in result.bindings:
+        for binding in bindings:
             row = {}
-            for var_name in result.variables:
-                var = binding.variables.get(var_name)
-                row[var_name] = var.value if var else None
+            for var_name, var_data in binding.items():
+                if "value" in var_data:
+                    row[var_name] = var_data["value"]
             data.append(row)
 
         return pd.DataFrame(data)
 
 
 def main():
-    """Main function with a basic query example."""
+    """Main function demonstrating both typed and untyped query approaches."""
 
-    print("🔍 Qlever SPARQL Query Example")
-    print("=" * 40)
+    print("🔍 Qlever SPARQL Query")
+    print("=" * 30)
 
     # Initialize client
     client = QleverClient()
 
     # Basic query: Get all books with their titles
-    print("\n📚 Books and their titles:")
     query = """
     PREFIX ex: <http://example.org/>
     SELECT ?book ?title
@@ -154,6 +179,18 @@ def main():
     ORDER BY ?title
     """
 
+    # Approach 1: Typed results using dataclasses
+    print("\n📚 Approach 1: Typed Results")
+    typed_results = client.query_typed(query, BookTitleResult)
+    if typed_results.results:
+        for result in typed_results.results:
+            print(f"Book: {result.book}, Title: {result.title}")
+        print(f"Total results: {typed_results.count}")
+    else:
+        print("No results found")
+
+    # Approach 2: Untyped results as DataFrame
+    print("\n� Approach 2: DataFrame Results")
     df = client.query_to_dataframe(query)
     if not df.empty:
         print(df.to_string(index=False))
