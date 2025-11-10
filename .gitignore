@@ -1,0 +1,28 @@
+# Ignore everything by default
+*
+
+# But keep these files (remove from ignore)
+!README.md
+!.gitignore
+
+# Keep the sample data files
+!qlever-indices/
+!qlever-indices/olympics/
+!qlever-indices/olympics/books.ttl
+!qlever-indices/olympics/books.settings.json
+
+# Ignore database files and indices
+qlever-indices/olympics/*.index*
+qlever-indices/olympics/*.log
+
+# Ignore UI database
+qlever-ui-db/
+
+# Ignore Python virtual environment
+.venv/
+
+# Ignore temporary files
+*.tmp
+*.log
+cookies.txt
+.DS_Store

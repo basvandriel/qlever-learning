@@ -1,0 +1,30 @@
+@prefix ex: <http://example.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:book1 ex:title "The Great Gatsby" .
+ex:book1 ex:author ex:author1 .
+ex:book1 ex:genre ex:genre1 .
+ex:book1 ex:year "1925"^^<http://www.w3.org/2001/XMLSchema#integer> .
+
+ex:author1 ex:name "F. Scott Fitzgerald" .
+ex:author1 ex:birthYear "1896"^^<http://www.w3.org/2001/XMLSchema#integer> .
+
+ex:genre1 rdfs:label "Novel" .
+
+ex:book2 ex:title "To Kill a Mockingbird" .
+ex:book2 ex:author ex:author2 .
+ex:book2 ex:genre ex:genre1 .
+ex:book2 ex:year "1960"^^<http://www.w3.org/2001/XMLSchema#integer> .
+
+ex:author2 ex:name "Harper Lee" .
+ex:author2 ex:birthYear "1926"^^<http://www.w3.org/2001/XMLSchema#integer> .
+
+ex:book3 ex:title "1984" .
+ex:book3 ex:author ex:author3 .
+ex:book3 ex:genre ex:genre2 .
+ex:book3 ex:year "1949"^^<http://www.w3.org/2001/XMLSchema#integer> .
+
+ex:author3 ex:name "George Orwell" .
+ex:author3 ex:birthYear "1903"^^<http://www.w3.org/2001/XMLSchema#integer> .
+
+ex:genre2 rdfs:label "Dystopian Fiction" .
