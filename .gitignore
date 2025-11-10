@@ -1,6 +1,8 @@
 # Ignore everything by default
 *
 
+!*.py
+
 # But keep these files (remove from ignore)
 !README.md
 !.gitignore

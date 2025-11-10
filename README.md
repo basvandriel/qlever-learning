@@ -101,6 +101,22 @@ To configure a SPARQL endpoint:
 
 ## Querying
 
+### Python Script
+
+Use the included `query_qlever.py` script for programmatic access:
+
+```bash
+# Install dependencies
+pip install SPARQLWrapper pandas
+
+# Run the basic query example
+python query_qlever.py
+```
+
+The script demonstrates a basic SPARQL query to retrieve books and their titles from your Qlever database.
+
+### Direct HTTP Queries
+
 You can also query directly via HTTP:
 
 ```bash
