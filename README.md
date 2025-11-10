@@ -14,6 +14,12 @@ To build an index for this data:
 docker run -it --rm -v $(pwd)/qlever-indices/olympics:/index --entrypoint bash adfreiburg/qlever -c "cd /index && IndexBuilderMain -F ttl -f books.ttl -i books -s books.settings.json | tee books.index-log.txt"
 ```
 
+### What is Index Building?
+
+Building an index transforms your RDF data into an optimized format for fast SPARQL queries. Qlever creates multiple index permutations (SPO, POS, OSP, etc.) that store the same triples in different sorted orders, enabling efficient lookups regardless of which part of a triple your query starts with.
+
+This preprocessing step compresses the data and builds the foundation for Qlever's fast query performance - queries that would take minutes on raw RDF data execute in milliseconds on indexed data.
+
 ## Starting the Server
 
 To start the Qlever server:
