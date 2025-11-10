@@ -4,14 +4,43 @@ This repository contains sample data for learning how to use Qlever, a fast SPAR
 
 ## Sample Data
 
-I've created a small sample dataset about books in `qlever-indices/olympics/books.ttl` with some triples about classic novels and their authors.
+### Movies Dataset (N-Quads)
+A comprehensive movies dataset in `qlever-data/` with 84 triples:
+- `movies.nq`: Core movie data with directors, actors, relationships
+- `movies-ratings.nq`: Ratings, reviews, and awards
+- `movies-production.nq`: Production companies, box office, franchises
+
+### Books Dataset (Turtle)
+A sample books dataset in `qlever-indices/olympics/books.ttl` with 20 triples about classic novels.
+
+### Unified Index
+**Recommended:** Combine both datasets into one powerful index! See `UNIFIED_INDEX.md` for complete documentation on building and querying unified indexes that span multiple datasets and formats.
 
 ## Building an Index
 
-To build an index for this data:
+### Books Dataset
+To build an index for the books data:
 
 ```bash
 docker run -it --rm -v $(pwd)/qlever-indices/olympics:/index --entrypoint bash adfreiburg/qlever -c "cd /index && IndexBuilderMain -F ttl -f books.ttl -i books -s books.settings.json | tee books.index-log.txt"
+```
+
+### Movies Dataset
+To build an index for the movies NQ files:
+
+```bash
+# Quick start - use the provided script
+./load_movies.sh
+
+# Or manually:
+docker run --rm -it \
+  -v "$(pwd)":/data \
+  -p 7001:7001 \
+  adfreiburg/qlever \
+  IndexBuilderMain \
+  -i movies \
+  -f /data/movies.nq /data/movies-ratings.nq /data/movies-production.nq \
+  -s /data/movies.settings.json
 ```
 
 ### What is Index Building?
@@ -68,12 +97,37 @@ For incremental updates on large datasets, consider Qlever's advanced features o
 
 ## Starting the Server
 
-To start the Qlever server:
+### Recommended: Unified Index (Books + Movies)
+Run both datasets in one powerful server:
 
 ```bash
-cd qlever-indices/olympics
-docker run --rm --user root -v $(pwd):/data -w /data -p 7001:7001 adfreiburg/qlever -c "ServerMain -i books -p 7001"
+# Build unified index (books.ttl + movies .nq files)
+docker run --rm -it -v "$(pwd)":/data --entrypoint bash adfreiburg/qlever \
+  -c "cd /data && IndexBuilderMain \
+    -f qlever-indices/olympics/books.ttl qlever-data/*.nq \
+    -i unified"
+
+# Start unified server
+docker run --rm -it -v "$(pwd)":/data -p 7001:7001 --entrypoint bash adfreiburg/qlever \
+  -c "cd /data && ServerMain -i unified -p 7001"
 ```
+
+**Benefits:** Cross-dataset queries, one server to manage, mixed format support.
+
+### Individual Datasets (Alternative)
+
+#### Movies Only
+```bash
+./load_movies.sh
+```
+
+#### Books Only
+```bash
+docker run --rm -it -v "$(pwd)":/data -p 7002:7002 --entrypoint bash adfreiburg/qlever \
+  -c "cd /data/qlever-indices/olympics && ServerMain -i books -p 7002"
+```
+
+See `UNIFIED_INDEX.md` for complete unified index documentation.
 
 ## Web Interface (QLever UI)
 
@@ -101,14 +155,29 @@ To configure a SPARQL endpoint:
 
 ## Querying
 
-### Python Script
+### Python Scripts
 
-Use the included `query_qlever.py` script for programmatic access:
+#### Movies Dataset Demo
+Use the included `movies_demo.py` script to explore the movies dataset:
 
 ```bash
 # Install dependencies
 pip install SPARQLWrapper pandas
 
+# Run the movies demo (requires Qlever server running)
+python movies_demo.py
+```
+
+This script demonstrates:
+- Basic SPARQL queries for movies, directors, and genres
+- Typed queries with proper data type handling
+- DataFrame queries for analysis
+- Raw SPARQL result processing
+
+#### Books Dataset
+Use the included `query_qlever.py` script for the books dataset:
+
+```bash
 # Run the basic query example
 python query_qlever.py
 ```
@@ -117,8 +186,12 @@ The script demonstrates a clean SPARQL query to retrieve books and their titles 
 
 ### Direct HTTP Queries
 
-You can also query directly via HTTP:
+You can query both datasets directly via HTTP:
 
 ```bash
+# Query movies dataset
 curl -Gs http://localhost:7001 --data-urlencode "query=SELECT * WHERE { ?s ?p ?o } LIMIT 10"
+
+# Query books dataset
+curl -Gs http://localhost:7002 --data-urlencode "query=SELECT * WHERE { ?s ?p ?o } LIMIT 10"
 ```

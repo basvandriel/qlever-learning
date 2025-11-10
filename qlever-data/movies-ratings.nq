@@ -1,0 +1,111 @@
+# Movies Ratings Dataset in N-Quads format
+# This dataset contains movie ratings, reviews, and user information
+# Demonstrates different types of RDF data with ratings and temporal information
+
+# Graph: movies:ratings - Movie ratings from different sources
+<http://example.org/rating/imdb-inception> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Rating> <http://example.org/ratings> .
+<http://example.org/rating/imdb-inception> <http://example.org/movie> <http://example.org/movie/inception> <http://example.org/ratings> .
+<http://example.org/rating/imdb-inception> <http://example.org/source> "IMDb" <http://example.org/ratings> .
+<http://example.org/rating/imdb-inception> <http://example.org/score> "8.8"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/ratings> .
+<http://example.org/rating/imdb-inception> <http://example.org/maxScore> "10"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+<http://example.org/rating/imdb-inception> <http://example.org/votes> "2250648"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+
+<http://example.org/rating/rotten-tomatoes-inception> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Rating> <http://example.org/ratings> .
+<http://example.org/rating/rotten-tomatoes-inception> <http://example.org/movie> <http://example.org/movie/inception> <http://example.org/ratings> .
+<http://example.org/rating/rotten-tomatoes-inception> <http://example.org/source> "Rotten Tomatoes" <http://example.org/ratings> .
+<http://example.org/rating/rotten-tomatoes-inception> <http://example.org/score> "87"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+<http://example.org/rating/rotten-tomatoes-inception> <http://example.org/maxScore> "100"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+
+<http://example.org/rating/imdb-dark-knight> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Rating> <http://example.org/ratings> .
+<http://example.org/rating/imdb-dark-knight> <http://example.org/movie> <http://example.org/movie/the-dark-knight> <http://example.org/ratings> .
+<http://example.org/rating/imdb-dark-knight> <http://example.org/source> "IMDb" <http://example.org/ratings> .
+<http://example.org/rating/imdb-dark-knight> <http://example.org/score> "9.0"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/ratings> .
+<http://example.org/rating/imdb-dark-knight> <http://example.org/maxScore> "10"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+<http://example.org/rating/imdb-dark-knight> <http://example.org/votes> "2555944"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+
+<http://example.org/rating/imdb-pulp-fiction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Rating> <http://example.org/ratings> .
+<http://example.org/rating/imdb-pulp-fiction> <http://example.org/movie> <http://example.org/movie/pulp-fiction> <http://example.org/ratings> .
+<http://example.org/rating/imdb-pulp-fiction> <http://example.org/source> "IMDb" <http://example.org/ratings> .
+<http://example.org/rating/imdb-pulp-fiction> <http://example.org/score> "8.9"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/ratings> .
+<http://example.org/rating/imdb-pulp-fiction> <http://example.org/maxScore> "10"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+<http://example.org/rating/imdb-pulp-fiction> <http://example.org/votes> "1978687"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+
+<http://example.org/rating/imdb-matrix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Rating> <http://example.org/ratings> .
+<http://example.org/rating/imdb-matrix> <http://example.org/movie> <http://example.org/movie/the-matrix> <http://example.org/ratings> .
+<http://example.org/rating/imdb-matrix> <http://example.org/source> "IMDb" <http://example.org/ratings> .
+<http://example.org/rating/imdb-matrix> <http://example.org/score> "8.7"^^<http://www.w3.org/2001/XMLSchema#decimal> <http://example.org/ratings> .
+<http://example.org/rating/imdb-matrix> <http://example.org/maxScore> "10"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+<http://example.org/rating/imdb-matrix> <http://example.org/votes> "1859094"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/ratings> .
+
+# Graph: movies:reviews - User reviews and comments
+<http://example.org/review/alice-inception> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Review> <http://example.org/reviews> .
+<http://example.org/review/alice-inception> <http://example.org/movie> <http://example.org/movie/inception> <http://example.org/reviews> .
+<http://example.org/review/alice-inception> <http://example.org/author> <http://example.org/user/alice> <http://example.org/reviews> .
+<http://example.org/review/alice-inception> <http://example.org/rating> "9"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/reviews> .
+<http://example.org/review/alice-inception> <http://example.org/comment> "Mind-bending masterpiece! Nolan's best work." <http://example.org/reviews> .
+<http://example.org/review/alice-inception> <http://example.org/date> "2023-06-15T10:30:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> <http://example.org/reviews> .
+
+<http://example.org/review/bob-dark-knight> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Review> <http://example.org/reviews> .
+<http://example.org/review/bob-dark-knight> <http://example.org/movie> <http://example.org/movie/the-dark-knight> <http://example.org/reviews> .
+<http://example.org/review/bob-dark-knight> <http://example.org/author> <http://example.org/user/bob> <http://example.org/reviews> .
+<http://example.org/review/bob-dark-knight> <http://example.org/rating> "10"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/reviews> .
+<http://example.org/review/bob-dark-knight> <http://example.org/comment> "Heath Ledger's Joker is iconic. Perfect superhero movie." <http://example.org/reviews> .
+<http://example.org/review/bob-dark-knight> <http://example.org/date> "2023-07-22T14:15:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> <http://example.org/reviews> .
+
+<http://example.org/review/carol-pulp-fiction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Review> <http://example.org/reviews> .
+<http://example.org/review/carol-pulp-fiction> <http://example.org/movie> <http://example.org/movie/pulp-fiction> <http://example.org/reviews> .
+<http://example.org/review/carol-pulp-fiction> <http://example.org/author> <http://example.org/user/carol> <http://example.org/reviews> .
+<http://example.org/review/carol-pulp-fiction> <http://example.org/rating> "8"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/reviews> .
+<http://example.org/review/carol-pulp-fiction> <http://example.org/comment> "Non-linear storytelling at its finest. Tarantino's style shines." <http://example.org/reviews> .
+<http://example.org/review/carol-pulp-fiction> <http://example.org/date> "2023-08-10T09:45:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> <http://example.org/reviews> .
+
+<http://example.org/review/david-matrix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Review> <http://example.org/reviews> .
+<http://example.org/review/david-matrix> <http://example.org/movie> <http://example.org/movie/the-matrix> <http://example.org/reviews> .
+<http://example.org/review/david-matrix> <http://example.org/author> <http://example.org/user/david> <http://example.org/reviews> .
+<http://example.org/review/david-matrix> <http://example.org/rating> "7"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/reviews> .
+<http://example.org/review/david-matrix> <http://example.org/comment> "Groundbreaking when it came out, but some effects show their age." <http://example.org/reviews> .
+<http://example.org/review/david-matrix> <http://example.org/date> "2023-09-05T16:20:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> <http://example.org/reviews> .
+
+# Graph: movies:users - User information
+<http://example.org/user/alice> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/User> <http://example.org/users> .
+<http://example.org/user/alice> <http://example.org/username> "alice_critic" <http://example.org/users> .
+<http://example.org/user/alice> <http://example.org/joinDate> "2020-03-15T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> <http://example.org/users> .
+<http://example.org/user/alice> <http://example.org/reviewCount> "47"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/users> .
+
+<http://example.org/user/bob> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/User> <http://example.org/users> .
+<http://example.org/user/bob> <http://example.org/username> "bob_fan" <http://example.org/users> .
+<http://example.org/user/bob> <http://example.org/joinDate> "2019-11-20T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> <http://example.org/users> .
+<http://example.org/user/bob> <http://example.org/reviewCount> "123"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/users> .
+
+<http://example.org/user/carol> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/User> <http://example.org/users> .
+<http://example.org/user/carol> <http://example.org/username> "carol_director" <http://example.org/users> .
+<http://example.org/user/carol> <http://example.org/joinDate> "2021-01-08T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> <http://example.org/users> .
+<http://example.org/user/carol> <http://example.org/reviewCount> "89"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/users> .
+
+<http://example.org/user/david> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/User> <http://example.org/users> .
+<http://example.org/user/david> <http://example.org/username> "david_tech" <http://example.org/users> .
+<http://example.org/user/david> <http://example.org/joinDate> "2018-07-12T00:00:00Z"^^<http://www.w3.org/2001/XMLSchema#dateTime> <http://example.org/users> .
+<http://example.org/user/david> <http://example.org/reviewCount> "256"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/users> .
+
+# Graph: movies:awards - Movie awards and nominations
+<http://example.org/award/oscars-2011> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/AwardCeremony> <http://example.org/awards> .
+<http://example.org/award/oscars-2011> <http://example.org/name> "83rd Academy Awards" <http://example.org/awards> .
+<http://example.org/award/oscars-2011> <http://example.org/year> "2011"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/awards> .
+
+<http://example.org/nomination/inception-visual-effects> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Nomination> <http://example.org/awards> .
+<http://example.org/nomination/inception-visual-effects> <http://example.org/movie> <http://example.org/movie/inception> <http://example.org/awards> .
+<http://example.org/nomination/inception-visual-effects> <http://example.org/ceremony> <http://example.org/award/oscars-2011> <http://example.org/awards> .
+<http://example.org/nomination/inception-visual-effects> <http://example.org/category> "Best Visual Effects" <http://example.org/awards> .
+<http://example.org/nomination/inception-visual-effects> <http://example.org/won> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> <http://example.org/awards> .
+
+<http://example.org/nomination/dark-knight-sound-editing> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Nomination> <http://example.org/awards> .
+<http://example.org/nomination/dark-knight-sound-editing> <http://example.org/movie> <http://example.org/movie/the-dark-knight> <http://example.org/awards> .
+<http://example.org/nomination/dark-knight-sound-editing> <http://example.org/ceremony> <http://example.org/award/oscars-2011> <http://example.org/awards> .
+<http://example.org/nomination/dark-knight-sound-editing> <http://example.org/category> "Best Sound Editing" <http://example.org/awards> .
+<http://example.org/nomination/dark-knight-sound-editing> <http://example.org/won> "false"^^<http://www.w3.org/2001/XMLSchema#boolean> <http://example.org/awards> .
+
+<http://example.org/nomination/pulp-fiction-screenplay> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Nomination> <http://example.org/awards> .
+<http://example.org/nomination/pulp-fiction-screenplay> <http://example.org/movie> <http://example.org/movie/pulp-fiction> <http://example.org/awards> .
+<http://example.org/nomination/pulp-fiction-screenplay> <http://example.org/ceremony> <http://example.org/award/oscars-1995> <http://example.org/awards> .
+<http://example.org/nomination/pulp-fiction-screenplay> <http://example.org/category> "Best Original Screenplay" <http://example.org/awards> .
+<http://example.org/nomination/pulp-fiction-screenplay> <http://example.org/won> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> <http://example.org/awards> .

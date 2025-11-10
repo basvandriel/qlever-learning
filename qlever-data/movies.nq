@@ -1,0 +1,115 @@
+# Movies Dataset in N-Quads format
+# This dataset contains information about movies, actors, directors, and genres
+# Using named graphs to organize different types of data
+
+# Graph: movies:metadata - Basic movie information
+<http://example.org/movie/inception> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Movie> <http://example.org/movies> .
+<http://example.org/movie/inception> <http://example.org/title> "Inception" <http://example.org/movies> .
+<http://example.org/movie/inception> <http://example.org/releaseYear> "2010"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+<http://example.org/movie/inception> <http://example.org/duration> "148"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+<http://example.org/movie/inception> <http://example.org/budget> "160000000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+
+<http://example.org/movie/the-dark-knight> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Movie> <http://example.org/movies> .
+<http://example.org/movie/the-dark-knight> <http://example.org/title> "The Dark Knight" <http://example.org/movies> .
+<http://example.org/movie/the-dark-knight> <http://example.org/releaseYear> "2008"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+<http://example.org/movie/the-dark-knight> <http://example.org/duration> "152"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+<http://example.org/movie/the-dark-knight> <http://example.org/budget> "185000000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+
+<http://example.org/movie/pulp-fiction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Movie> <http://example.org/movies> .
+<http://example.org/movie/pulp-fiction> <http://example.org/title> "Pulp Fiction" <http://example.org/movies> .
+<http://example.org/movie/pulp-fiction> <http://example.org/releaseYear> "1994"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+<http://example.org/movie/pulp-fiction> <http://example.org/duration> "154"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+<http://example.org/movie/pulp-fiction> <http://example.org/budget> "8000000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+
+<http://example.org/movie/the-matrix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Movie> <http://example.org/movies> .
+<http://example.org/movie/the-matrix> <http://example.org/title> "The Matrix" <http://example.org/movies> .
+<http://example.org/movie/the-matrix> <http://example.org/releaseYear> "1999"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+<http://example.org/movie/the-matrix> <http://example.org/duration> "136"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+<http://example.org/movie/the-matrix> <http://example.org/budget> "63000000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/movies> .
+
+# Graph: movies:directors - Director information
+<http://example.org/person/christopher-nolan> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/directors> .
+<http://example.org/person/christopher-nolan> <http://example.org/name> "Christopher Nolan" <http://example.org/directors> .
+<http://example.org/person/christopher-nolan> <http://example.org/birthYear> "1970"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/directors> .
+<http://example.org/person/christopher-nolan> <http://example.org/nationality> "British" <http://example.org/directors> .
+
+<http://example.org/person/quentin-tarantino> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/directors> .
+<http://example.org/person/quentin-tarantino> <http://example.org/name> "Quentin Tarantino" <http://example.org/directors> .
+<http://example.org/person/quentin-tarantino> <http://example.org/birthYear> "1963"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/directors> .
+<http://example.org/person/quentin-tarantino> <http://example.org/nationality> "American" <http://example.org/directors> .
+
+<http://example.org/person/lana-wachowski> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/directors> .
+<http://example.org/person/lana-wachowski> <http://example.org/name> "Lana Wachowski" <http://example.org/directors> .
+<http://example.org/person/lana-wachowski> <http://example.org/birthYear> "1965"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/directors> .
+<http://example.org/person/lana-wachowski> <http://example.org/nationality> "American" <http://example.org/directors> .
+
+<http://example.org/person/lilly-wachowski> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/directors> .
+<http://example.org/person/lilly-wachowski> <http://example.org/name> "Lilly Wachowski" <http://example.org/directors> .
+<http://example.org/person/lilly-wachowski> <http://example.org/birthYear> "1967"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/directors> .
+<http://example.org/person/lilly-wachowski> <http://example.org/nationality> "American" <http://example.org/directors> .
+
+# Graph: movies:actors - Actor information
+<http://example.org/person/leonardo-dicaprio> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/actors> .
+<http://example.org/person/leonardo-dicaprio> <http://example.org/name> "Leonardo DiCaprio" <http://example.org/actors> .
+<http://example.org/person/leonardo-dicaprio> <http://example.org/birthYear> "1974"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/actors> .
+<http://example.org/person/leonardo-dicaprio> <http://example.org/nationality> "American" <http://example.org/actors> .
+
+<http://example.org/person/christian-bale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/actors> .
+<http://example.org/person/christian-bale> <http://example.org/name> "Christian Bale" <http://example.org/actors> .
+<http://example.org/person/christian-bale> <http://example.org/birthYear> "1974"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/actors> .
+<http://example.org/person/christian-bale> <http://example.org/nationality> "British" <http://example.org/actors> .
+
+<http://example.org/person/john-travolta> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/actors> .
+<http://example.org/person/john-travolta> <http://example.org/name> "John Travolta" <http://example.org/actors> .
+<http://example.org/person/john-travolta> <http://example.org/birthYear> "1954"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/actors> .
+<http://example.org/person/john-travolta> <http://example.org/nationality> "American" <http://example.org/actors> .
+
+<http://example.org/person/uma-thurman> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/actors> .
+<http://example.org/person/uma-thurman> <http://example.org/name> "Uma Thurman" <http://example.org/actors> .
+<http://example.org/person/uma-thurman> <http://example.org/birthYear> "1970"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/actors> .
+<http://example.org/person/uma-thurman> <http://example.org/nationality> "American" <http://example.org/actors> .
+
+<http://example.org/person/keanu-reeves> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> <http://example.org/actors> .
+<http://example.org/person/keanu-reeves> <http://example.org/name> "Keanu Reeves" <http://example.org/actors> .
+<http://example.org/person/keanu-reeves> <http://example.org/birthYear> "1964"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/actors> .
+<http://example.org/person/keanu-reeves> <http://example.org/nationality> "Canadian" <http://example.org/actors> .
+
+# Graph: movies:relationships - Relationships between movies, directors, and actors
+<http://example.org/movie/inception> <http://example.org/directedBy> <http://example.org/person/christopher-nolan> <http://example.org/relationships> .
+<http://example.org/movie/the-dark-knight> <http://example.org/directedBy> <http://example.org/person/christopher-nolan> <http://example.org/relationships> .
+<http://example.org/movie/pulp-fiction> <http://example.org/directedBy> <http://example.org/person/quentin-tarantino> <http://example.org/relationships> .
+<http://example.org/movie/the-matrix> <http://example.org/directedBy> <http://example.org/person/lana-wachowski> <http://example.org/relationships> .
+<http://example.org/movie/the-matrix> <http://example.org/directedBy> <http://example.org/person/lilly-wachowski> <http://example.org/relationships> .
+
+<http://example.org/movie/inception> <http://example.org/starring> <http://example.org/person/leonardo-dicaprio> <http://example.org/relationships> .
+<http://example.org/movie/the-dark-knight> <http://example.org/starring> <http://example.org/person/christian-bale> <http://example.org/relationships> .
+<http://example.org/movie/pulp-fiction> <http://example.org/starring> <http://example.org/person/john-travolta> <http://example.org/relationships> .
+<http://example.org/movie/pulp-fiction> <http://example.org/starring> <http://example.org/person/uma-thurman> <http://example.org/relationships> .
+<http://example.org/movie/the-matrix> <http://example.org/starring> <http://example.org/person/keanu-reeves> <http://example.org/relationships> .
+
+# Graph: movies:genres - Genre classifications
+<http://example.org/genre/action> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Genre> <http://example.org/genres> .
+<http://example.org/genre/action> <http://example.org/name> "Action" <http://example.org/genres> .
+
+<http://example.org/genre/thriller> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Genre> <http://example.org/genres> .
+<http://example.org/genre/thriller> <http://example.org/name> "Thriller" <http://example.org/genres> .
+
+<http://example.org/genre/sci-fi> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Genre> <http://example.org/genres> .
+<http://example.org/genre/sci-fi> <http://example.org/name> "Science Fiction" <http://example.org/genres> .
+
+<http://example.org/genre/crime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Genre> <http://example.org/genres> .
+<http://example.org/genre/crime> <http://example.org/name> "Crime" <http://example.org/genres> .
+
+<http://example.org/movie/inception> <http://example.org/hasGenre> <http://example.org/genre/action> <http://example.org/genres> .
+<http://example.org/movie/inception> <http://example.org/hasGenre> <http://example.org/genre/thriller> <http://example.org/genres> .
+<http://example.org/movie/inception> <http://example.org/hasGenre> <http://example.org/genre/sci-fi> <http://example.org/genres> .
+
+<http://example.org/movie/the-dark-knight> <http://example.org/hasGenre> <http://example.org/genre/action> <http://example.org/genres> .
+<http://example.org/movie/the-dark-knight> <http://example.org/hasGenre> <http://example.org/genre/crime> <http://example.org/genres> .
+<http://example.org/movie/the-dark-knight> <http://example.org/hasGenre> <http://example.org/genre/thriller> <http://example.org/genres> .
+
+<http://example.org/movie/pulp-fiction> <http://example.org/hasGenre> <http://example.org/genre/crime> <http://example.org/genres> .
+<http://example.org/movie/pulp-fiction> <http://example.org/hasGenre> <http://example.org/genre/thriller> <http://example.org/genres> .
+
+<http://example.org/movie/the-matrix> <http://example.org/hasGenre> <http://example.org/genre/action> <http://example.org/genres> .
+<http://example.org/movie/the-matrix> <http://example.org/hasGenre> <http://example.org/genre/sci-fi> <http://example.org/genres> .

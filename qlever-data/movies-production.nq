@@ -1,0 +1,110 @@
+# Movies Production Dataset in N-Quads format
+# This dataset contains production companies, box office data, and studio information
+# Shows complex relationships and financial data in RDF
+
+# Graph: movies:studios - Production studio information
+<http://example.org/studio/warner-bros> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ProductionCompany> <http://example.org/studios> .
+<http://example.org/studio/warner-bros> <http://example.org/name> "Warner Bros. Pictures" <http://example.org/studios> .
+<http://example.org/studio/warner-bros> <http://example.org/founded> "1923"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/studios> .
+<http://example.org/studio/warner-bros> <http://example.org/headquarters> "Burbank, California" <http://example.org/studios> .
+<http://example.org/studio/warner-bros> <http://example.org/parentCompany> <http://example.org/studio/warner-bros-parent> <http://example.org/studios> .
+
+<http://example.org/studio/miramax> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/ProductionCompany> <http://example.org/studios> .
+<http://example.org/studio/miramax> <http://example.org/name> "Miramax Films" <http://example.org/studios> .
+<http://example.org/studio/miramax> <http://example.org/founded> "1979"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/studios> .
+<http://example.org/studio/miramax> <http://example.org/headquarters> "Los Angeles, California" <http://example.org/studios> .
+
+<http://example.org/studio/warner-bros-parent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Conglomerate> <http://example.org/studios> .
+<http://example.org/studio/warner-bros-parent> <http://example.org/name> "Warner Bros. Discovery" <http://example.org/studios> .
+
+# Graph: movies:box-office - Box office performance data
+<http://example.org/boxoffice/inception> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/BoxOffice> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/inception> <http://example.org/movie> <http://example.org/movie/inception> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/inception> <http://example.org/worldwideGross> "836836967"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/inception> <http://example.org/domesticGross> "292576195"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/inception> <http://example.org/internationalGross> "544260772"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/inception> <http://example.org/openingWeekend> "62785337"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+
+<http://example.org/boxoffice/dark-knight> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/BoxOffice> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/dark-knight> <http://example.org/movie> <http://example.org/movie/the-dark-knight> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/dark-knight> <http://example.org/worldwideGross> "1004558444"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/dark-knight> <http://example.org/domesticGross> "534858444"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/dark-knight> <http://example.org/internationalGross> "469700000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/dark-knight> <http://example.org/openingWeekend> "158411483"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+
+<http://example.org/boxoffice/pulp-fiction> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/BoxOffice> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/pulp-fiction> <http://example.org/movie> <http://example.org/movie/pulp-fiction> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/pulp-fiction> <http://example.org/worldwideGross> "214179088"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/pulp-fiction> <http://example.org/domesticGross> "107928762"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/pulp-fiction> <http://example.org/internationalGross> "106250326"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/pulp-fiction> <http://example.org/openingWeekend> "9300000"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+
+<http://example.org/boxoffice/matrix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/BoxOffice> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/matrix> <http://example.org/movie> <http://example.org/movie/the-matrix> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/matrix> <http://example.org/worldwideGross> "467222824"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/matrix> <http://example.org/domesticGross> "171479930"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/matrix> <http://example.org/internationalGross> "295742894"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+<http://example.org/boxoffice/matrix> <http://example.org/openingWeekend> "27788331"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/boxoffice> .
+
+# Graph: movies:production - Production relationships
+<http://example.org/movie/inception> <http://example.org/producedBy> <http://example.org/studio/warner-bros> <http://example.org/production> .
+<http://example.org/movie/the-dark-knight> <http://example.org/producedBy> <http://example.org/studio/warner-bros> <http://example.org/production> .
+<http://example.org/movie/pulp-fiction> <http://example.org/producedBy> <http://example.org/studio/miramax> <http://example.org/production> .
+<http://example.org/movie/the-matrix> <http://example.org/producedBy> <http://example.org/studio/warner-bros> <http://example.org/production> .
+
+# Graph: movies:countries - Country information and releases
+<http://example.org/country/us> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Country> <http://example.org/countries> .
+<http://example.org/country/us> <http://example.org/name> "United States" <http://example.org/countries> .
+<http://example.org/country/us> <http://example.org/isoCode> "US" <http://example.org/countries> .
+
+<http://example.org/country/uk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Country> <http://example.org/countries> .
+<http://example.org/country/uk> <http://example.org/name> "United Kingdom" <http://example.org/countries> .
+<http://example.org/country/uk> <http://example.org/isoCode> "GB" <http://example.org/countries> .
+
+<http://example.org/release/inception-us> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Release> <http://example.org/releases> .
+<http://example.org/release/inception-us> <http://example.org/movie> <http://example.org/movie/inception> <http://example.org/releases> .
+<http://example.org/release/inception-us> <http://example.org/country> <http://example.org/country/us> <http://example.org/releases> .
+<http://example.org/release/inception-us> <http://example.org/releaseDate> "2010-07-16"^^<http://www.w3.org/2001/XMLSchema#date> <http://example.org/releases> .
+<http://example.org/release/inception-us> <http://example.org/mpaaRating> "PG-13" <http://example.org/releases> .
+
+<http://example.org/release/inception-uk> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Release> <http://example.org/releases> .
+<http://example.org/release/inception-uk> <http://example.org/movie> <http://example.org/movie/inception> <http://example.org/releases> .
+<http://example.org/release/inception-uk> <http://example.org/country> <http://example.org/country/uk> <http://example.org/releases> .
+<http://example.org/release/inception-uk> <http://example.org/releaseDate> "2010-07-16"^^<http://www.w3.org/2001/XMLSchema#date> <http://example.org/releases> .
+
+<http://example.org/release/dark-knight-us> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Release> <http://example.org/releases> .
+<http://example.org/release/dark-knight-us> <http://example.org/movie> <http://example.org/movie/the-dark-knight> <http://example.org/releases> .
+<http://example.org/release/dark-knight-us> <http://example.org/country> <http://example.org/country/us> <http://example.org/releases> .
+<http://example.org/release/dark-knight-us> <http://example.org/releaseDate> "2008-07-18"^^<http://www.w3.org/2001/XMLSchema#date> <http://example.org/releases> .
+<http://example.org/release/dark-knight-us> <http://example.org/mpaaRating> "PG-13" <http://example.org/releases> .
+
+# Graph: movies:sequel - Franchise relationships
+<http://example.org/franchise/dark-knight-trilogy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Franchise> <http://example.org/franchises> .
+<http://example.org/franchise/dark-knight-trilogy> <http://example.org/name> "The Dark Knight Trilogy" <http://example.org/franchises> .
+<http://example.org/franchise/dark-knight-trilogy> <http://example.org/creator> <http://example.org/person/christopher-nolan> <http://example.org/franchises> .
+
+<http://example.org/franchise/matrix-series> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Franchise> <http://example.org/franchises> .
+<http://example.org/franchise/matrix-series> <http://example.org/name> "The Matrix Series" <http://example.org/franchises> .
+<http://example.org/franchise/matrix-series> <http://example.org/creator> <http://example.org/person/lana-wachowski> <http://example.org/franchises> .
+<http://example.org/franchise/matrix-series> <http://example.org/creator> <http://example.org/person/lilly-wachowski> <http://example.org/franchises> .
+
+<http://example.org/movie/batman-begins> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Movie> <http://example.org/franchises> .
+<http://example.org/movie/batman-begins> <http://example.org/title> "Batman Begins" <http://example.org/franchises> .
+<http://example.org/movie/batman-begins> <http://example.org/partOf> <http://example.org/franchise/dark-knight-trilogy> <http://example.org/franchises> .
+<http://example.org/movie/batman-begins> <http://example.org/sequelOrder> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/franchises> .
+
+<http://example.org/movie/the-dark-knight> <http://example.org/partOf> <http://example.org/franchise/dark-knight-trilogy> <http://example.org/franchises> .
+<http://example.org/movie/the-dark-knight> <http://example.org/sequelOrder> "2"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/franchises> .
+
+<http://example.org/movie/the-dark-knight-rises> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Movie> <http://example.org/franchises> .
+<http://example.org/movie/the-dark-knight-rises> <http://example.org/title> "The Dark Knight Rises" <http://example.org/franchises> .
+<http://example.org/movie/the-dark-knight-rises> <http://example.org/partOf> <http://example.org/franchise/dark-knight-trilogy> <http://example.org/franchises> .
+<http://example.org/movie/the-dark-knight-rises> <http://example.org/sequelOrder> "3"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/franchises> .
+
+<http://example.org/movie/the-matrix> <http://example.org/partOf> <http://example.org/franchise/matrix-series> <http://example.org/franchises> .
+<http://example.org/movie/the-matrix> <http://example.org/sequelOrder> "1"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/franchises> .
+
+<http://example.org/movie/matrix-reloaded> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Movie> <http://example.org/franchises> .
+<http://example.org/movie/matrix-reloaded> <http://example.org/title> "The Matrix Reloaded" <http://example.org/franchises> .
+<http://example.org/movie/matrix-reloaded> <http://example.org/partOf> <http://example.org/franchise/matrix-series> <http://example.org/franchises> .
+<http://example.org/movie/matrix-reloaded> <http://example.org/sequelOrder> "2"^^<http://www.w3.org/2001/XMLSchema#integer> <http://example.org/franchises> .

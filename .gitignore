@@ -13,9 +13,32 @@
 !qlever-indices/olympics/books.ttl
 !qlever-indices/olympics/books.settings.json
 
+# Keep movies data files
+!qlever-data/
+!qlever-data/*.nq
+!qlever-data/*.settings.json
+!qlever-data/movies.settings.json
+
 # Ignore database files and indices
 qlever-indices/olympics/*.index*
 qlever-indices/olympics/*.log
+qlever-indices/olympics/*.vocabulary*
+qlever-indices/olympics/*.internal*
+qlever-indices/olympics/*.meta-data.json
+
+# Ignore movies index files and generated data
+qlever-data/*.index*
+qlever-data/*.vocabulary*
+qlever-data/*.internal*
+qlever-data/*.meta-data.json
+qlever-data/*.log
+
+# Ignore unified index files and generated data
+unified.index*
+unified.vocabulary*
+unified.internal*
+unified.meta-data.json
+unified.log
 
 # Ignore UI database
 qlever-ui-db/

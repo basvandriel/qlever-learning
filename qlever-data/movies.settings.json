@@ -1,0 +1,17 @@
+{
+  "data": "movies",
+  "description": "Movies dataset with ratings, production, and relationships",
+  "files": [
+    "movies.nq",
+    "movies-ratings.nq",
+    "movies-production.nq"
+  ],
+  "format": "nquads",
+  "settings": {
+    "text-index": "always",
+    "locale": "en_US.UTF-8",
+    "parallel-parsing": true,
+    "use-patterns": true,
+    "use-permutations": true
+  }
+}
