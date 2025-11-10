@@ -104,7 +104,10 @@ Run both datasets in one powerful server:
 # Build unified index (books.ttl + movies .nq files)
 docker run --rm -it -v "$(pwd)":/data --entrypoint bash adfreiburg/qlever \
   -c "cd /data && IndexBuilderMain \
-    -f qlever-indices/olympics/books.ttl qlever-data/*.nq \
+    -f qlever-indices/olympics/books.ttl \
+    -f qlever-data/movies.nq \
+    -f qlever-data/movies-production.nq \
+    -f qlever-data/movies-ratings.nq \
     -i unified"
 
 # Start unified server
