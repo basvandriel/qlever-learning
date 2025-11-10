@@ -20,6 +20,52 @@ Building an index transforms your RDF data into an optimized format for fast SPA
 
 This preprocessing step compresses the data and builds the foundation for Qlever's fast query performance - queries that would take minutes on raw RDF data execute in milliseconds on indexed data.
 
+### Adding New Data
+
+To add new data to an existing Qlever database, you have two main options:
+
+**Option 1: Rebuild the Index (Recommended for small datasets)**
+1. Add your new RDF triples to the existing data file(s)
+2. Rebuild the index using the same command as above
+3. Restart the server with the new index
+
+**Option 2: Maintain Separate Indices**
+- Keep different datasets in separate files/directories
+- Build separate indices for each dataset
+- Configure Qlever to query across multiple indices (advanced setup)
+
+**Production Considerations (Zero Downtime):**
+For production databases where downtime isn't acceptable:
+- **Blue-Green Deployment**: Run two Qlever instances - keep the current one active while building and testing the new index on a separate instance, then switch traffic
+- **Rolling Updates**: If your infrastructure supports it, build the new index on a separate server and perform a rolling replacement
+- **Incremental Updates**: Check Qlever's advanced features for online index updates or delta loading capabilities
+- **Read Replicas**: Maintain multiple read-only replicas and update them sequentially
+
+**Production Considerations (Zero Downtime):**
+For production databases where downtime isn't acceptable:
+- **Blue-Green Deployment**: Run two Qlever instances - keep the current one active while building and testing the new index on a separate instance, then switch traffic
+- **Rolling Updates**: If your infrastructure supports it, build the new index on a separate server and perform a rolling replacement
+- **Incremental Updates**: Check Qlever's advanced features for online index updates or delta loading capabilities
+- **Read Replicas**: Maintain multiple read-only replicas and update them sequentially
+
+For incremental updates on large datasets, consider Qlever's advanced features or consult the official documentation for update strategies.
+
+### Qlever's Update Characteristics
+
+**Qlever is primarily a read-optimized SPARQL database**, not designed for frequent real-time updates like transactional databases (PostgreSQL, MongoDB). It's better suited for:**
+
+✅ **Analytical workloads** - Complex SPARQL queries on large datasets  
+✅ **Research/academic data** - Knowledge graphs that change infrequently  
+✅ **Archival data** - Historical datasets with periodic updates  
+✅ **Search applications** - Fast lookups and text search  
+
+❌ **Not ideal for:**
+- Frequent real-time inserts/updates
+- Transactional applications requiring ACID properties
+- Applications needing immediate data visibility after writes
+
+**Update Strategy**: Batch loading with periodic index rebuilds rather than individual record updates.
+
 ## Starting the Server
 
 To start the Qlever server:
